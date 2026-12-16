@@ -62,8 +62,8 @@ export function StoreFeaturedProducts() {
         />
         <button
           type="button"
-          onClick={() => addToBag(product.name)}
-          aria-label={`Add ${product.name} to bag`}
+          onClick={() => addToBag(product)}
+          aria-label={`Add ${product.name} to cart`}
           className="absolute bottom-2 right-2 inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold opacity-95 shadow-sm transition-all @2xl:opacity-0 @2xl:group-hover:opacity-100"
           style={{
             backgroundColor: 'var(--store-primary)',

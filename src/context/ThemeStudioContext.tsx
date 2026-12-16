@@ -12,9 +12,15 @@ import { useThemeHistory } from '@/hooks/useThemeHistory';
 import type {
   EditorTabId,
   PreviewMode,
+  ProductItem,
   StorefrontSectionId,
   ThemeConfig,
 } from '@/types/theme';
+
+export interface CartItem {
+  product: ProductItem;
+  quantity: number;
+}
 
 interface ToastState {
   id: number;
@@ -45,8 +51,11 @@ interface ThemeStudioContextValue {
   saveTheme: () => void;
   discardChanges: () => void;
   resetToDefault: () => void;
+  cartItems: CartItem[];
   bagCount: number;
-  addToBag: (productName: string) => void;
+  addToBag: (product: ProductItem) => void;
+  removeFromBag: (productId: string) => void;
+  clearBag: () => void;
   toast: ToastState | null;
   showToast: (message: string, tone?: ToastState['tone']) => void;
   dismissToast: () => void;
@@ -63,8 +72,13 @@ export function ThemeStudioProvider({
   const [activeTab, setActiveTab] = useState<EditorTabId>('general');
   const [previewMode, setPreviewMode] = useState<PreviewMode>('desktop');
   const [mobilePane, setMobilePane] = useState<MobilePane>('preview');
-  const [bagCount, setBagCount] = useState(0);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [toast, setToast] = useState<ToastState | null>(null);
+
+  const bagCount = useMemo(
+    () => cartItems.reduce((sum, item) => sum + item.quantity, 0),
+    [cartItems]
+  );
 
   const showToast = useCallback(
     (message: string, tone: ToastState['tone'] = 'success') => {
@@ -105,12 +119,32 @@ export function ThemeStudioProvider({
   }, [history, showToast]);
 
   const addToBag = useCallback(
-    (productName: string) => {
-      setBagCount((prev) => prev + 1);
-      showToast(`Added "${productName}" to preview bag.`, 'success');
+    (product: ProductItem) => {
+      setCartItems((prev) => {
+        const existing = prev.find((item) => item.product.id === product.id);
+        if (existing) {
+          return prev.map((item) =>
+            item.product.id === product.id
+              ? { ...item, quantity: item.quantity + 1 }
+              : item
+          );
+        }
+        return [...prev, { product, quantity: 1 }];
+      });
+      showToast(`Added "${product.name}" to cart.`, 'success');
     },
     [showToast]
   );
+
+  const removeFromBag = useCallback((productId: string) => {
+    setCartItems((prev) =>
+      prev.filter((item) => item.product.id !== productId)
+    );
+  }, []);
+
+  const clearBag = useCallback(() => {
+    setCartItems([]);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -171,8 +205,11 @@ export function ThemeStudioProvider({
       saveTheme: handleSaveTheme,
       discardChanges: handleDiscardChanges,
       resetToDefault: handleResetToDefault,
+      cartItems,
       bagCount,
       addToBag,
+      removeFromBag,
+      clearBag,
       toast,
       showToast,
       dismissToast,
@@ -185,8 +222,11 @@ export function ThemeStudioProvider({
       handleSaveTheme,
       handleDiscardChanges,
       handleResetToDefault,
+      cartItems,
       bagCount,
       addToBag,
+      removeFromBag,
+      clearBag,
       toast,
       showToast,
       dismissToast,
