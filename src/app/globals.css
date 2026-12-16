@@ -40,3 +40,6 @@
 .studio-scroll::-webkit-scrollbar-thumb:hover {
   background-color: #c8b2c0;
 }
+.button, a{
+  cursor: pointer;
+}
