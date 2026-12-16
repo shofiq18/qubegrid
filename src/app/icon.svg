@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <defs>
+    <linearGradient id="qubegrid-bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D41E6E" />
+      <stop offset="100%" stop-color="#9A0E4B" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="8.5" fill="url(#qubegrid-bg)" />
+  <rect x="1.5" y="1.5" width="29" height="29" rx="8" stroke="#FFFFFF" stroke-opacity="0.18" />
+  <path
+    d="M16 7.4L23.4 11.65V20.35L16 24.6L8.6 20.35V11.65L16 7.4Z"
+    stroke="#FFFFFF"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M8.9 11.8L16 15.9L23.1 11.8"
+    stroke="#FFFFFF"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M16 15.9V24.3"
+    stroke="#FFFFFF"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+</svg>
