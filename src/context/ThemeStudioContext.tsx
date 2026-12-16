@@ -62,7 +62,7 @@ export function ThemeStudioProvider({
   const history = useThemeHistory();
   const [activeTab, setActiveTab] = useState<EditorTabId>('general');
   const [previewMode, setPreviewMode] = useState<PreviewMode>('desktop');
-  const [mobilePane, setMobilePane] = useState<MobilePane>('editor');
+  const [mobilePane, setMobilePane] = useState<MobilePane>('preview');
   const [bagCount, setBagCount] = useState(0);
   const [toast, setToast] = useState<ToastState | null>(null);
 

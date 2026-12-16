@@ -26,21 +26,6 @@ export function ThemeStudioShell() {
           <button
             type="button"
             role="tab"
-            aria-selected={mobilePane === 'editor'}
-            onClick={() => setMobilePane('editor')}
-            className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] px-3 py-1.5 text-[12px] font-bold transition-all ${
-              mobilePane === 'editor'
-                ? 'bg-white text-[#a71151] shadow-2xs'
-                : 'text-[#625c70]'
-            }`}
-          >
-            <SlidersHorizontal className="size-3.5" />
-            <span>Customize</span>
-          </button>
-
-          <button
-            type="button"
-            role="tab"
             aria-selected={mobilePane === 'preview'}
             onClick={() => setMobilePane('preview')}
             className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] px-3 py-1.5 text-[12px] font-bold transition-all ${
@@ -51,6 +36,21 @@ export function ThemeStudioShell() {
           >
             <Eye className="size-3.5" />
             <span>Preview</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobilePane === 'editor'}
+            onClick={() => setMobilePane('editor')}
+            className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] px-3 py-1.5 text-[12px] font-bold transition-all ${
+              mobilePane === 'editor'
+                ? 'bg-white text-[#a71151] shadow-2xs'
+                : 'text-[#625c70]'
+            }`}
+          >
+            <SlidersHorizontal className="size-3.5" />
+            <span>Customize</span>
           </button>
         </div>
 
